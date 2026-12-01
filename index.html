@@ -686,6 +686,35 @@
   .xmas-special-box, .xmas-special-box::after, .xmas-gift{ animation: none; }
 }
 
+/* ===== NEVE A CAIR ===== */
+.snow-layer{
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9999;
+}
+.snowflake{
+  position: absolute;
+  top: -5%;
+  color: #fff;
+  user-select: none;
+  will-change: transform;
+  text-shadow: 0 0 4px rgba(0,0,0,.15);
+  animation-name: snowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes snowFall{
+  0%{ transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+  10%{ opacity: .9; }
+  90%{ opacity: .9; }
+  100%{ transform: translateY(110vh) translateX(40px) rotate(360deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce){
+  .snow-layer{ display: none; }
+}
+
 /* ===== SHIPS IN 4-6 WORK DAYS (Takealot-like) ===== */
 .ship-strip{
   padding: 10px 12px 0;
@@ -2764,6 +2793,31 @@ selectOffer(0);
   }
   tick();
   setInterval(tick, 1000);
+})();
+</script>
+
+<!-- NEVE A CAIR -->
+<script>
+(function(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ return; }
+  var layer = document.createElement('div');
+  layer.className = 'snow-layer';
+  layer.setAttribute('aria-hidden','true');
+  var flakes = ['❄','❅','❆','•'];
+  var total = 40;
+  for(var i=0;i<total;i++){
+    var f = document.createElement('span');
+    f.className = 'snowflake';
+    f.textContent = flakes[Math.floor(Math.random()*flakes.length)];
+    f.style.left = (Math.random()*100) + 'vw';
+    f.style.fontSize = (Math.random()*12 + 8) + 'px';
+    f.style.opacity = (Math.random()*0.6 + 0.4).toFixed(2);
+    var dur = (Math.random()*6 + 6);
+    f.style.animationDuration = dur + 's';
+    f.style.animationDelay = (-Math.random()*dur) + 's';
+    layer.appendChild(f);
+  }
+  document.body.appendChild(layer);
 })();
 </script>
 
